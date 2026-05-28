@@ -1,0 +1,23 @@
+{
+  "name": "gbp-cli",
+  "version": "0.1.0",
+  "description": "CLI to query Google Business Profile data across many businesses, via Windsor.ai (pluggable backend).",
+  "type": "module",
+  "bin": {
+    "gbp": "./src/index.ts"
+  },
+  "scripts": {
+    "gbp": "bun run src/index.ts",
+    "typecheck": "bunx tsc --noEmit",
+    "build": "bun run build:js && bun run build:bin",
+    "build:js": "bun build src/index.ts --target=bun --outfile dist/gbp.js",
+    "build:bin": "bun build src/index.ts --compile --outfile dist/gbp"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "commander": "^14.0.3"
+  }
+}
